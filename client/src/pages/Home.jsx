@@ -7,6 +7,10 @@ const Home = () => {
   const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  useEffect(() => {
+    api.get("/ideas").catch(() => {
+    });
+  }, []);
 
   const handleSubmit = async (e) => {
     if (loading) return;
